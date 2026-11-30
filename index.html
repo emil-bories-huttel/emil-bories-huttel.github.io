@@ -146,6 +146,28 @@
     body.inverted .research p { color: #aaa; }
     body.inverted .research a { color: #aaa; }
 
+    /* ── Hobby ── */
+    .hobby a {
+  font-family: var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.hobby a:hover {
+  color: #bbb;
+}
+
+body.inverted .hobby a {
+  color: var(--mid);
+}
+
+body.inverted .hobby a:hover {
+  color: #555;
+}
+
     /* ── Footer / links ── */
     .footer {
       padding: 2rem 0 3.5rem;
@@ -349,15 +371,15 @@ body.inverted .research .abstract {
 </section>
     </section>
     
-            <section class="research">
-      <p class="label">Hobby Projects</p>
-      <p>
-        <a href="https://emilbhuttel.shinyapps.io/Croissant/" target="_blank" rel="noopener">Paris Croissant Database</a>
-      </p>
+<section class="research hobby">
+  <p class="label">Hobby Projects</p>
+  <p>
+    <a href="https://emilbhuttel.shinyapps.io/Croissant/" target="_blank" rel="noopener">Paris Croissant Database</a>
+  </p>
   <p>
     <a href="photos.html">Photography</a>
   </p>
-    </section>
+</section>
 
     <hr class="divider">
 
