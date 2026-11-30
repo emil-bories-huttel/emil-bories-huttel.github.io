@@ -220,9 +220,19 @@
   text-decoration: none;
 }
 
+.paper-links a,
+.paper-links summary {
+  transition: color 0.15s;
+}
+
 .paper-links a:hover,
 .paper-links summary:hover {
-  text-decoration: underline;
+  color: #bbb;
+}
+
+body.inverted .paper-links a:hover,
+body.inverted .paper-links summary:hover {
+  color: #555;
 }
 
 .research .abstract {
