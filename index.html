@@ -93,7 +93,7 @@
 
     /* ── Bio section ── */
     .bio {
-      padding: 3.5rem 0 2rem;
+      padding: 1.5rem 0 1.5rem;
       max-width: 640px;
     }
 
@@ -117,7 +117,7 @@
 
     /* ── Research note ── */
     .research {
-      padding: 2.5rem 0 3rem;
+      padding: 1rem 0 0.5rem;
       max-width: 640px;
     }
 
@@ -127,7 +127,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--mid);
-      margin-bottom: 1rem;
+      margin-bottom: 0.6rem;
     }
 
     body.inverted .research .label { color: #555; }
@@ -171,7 +171,7 @@ body.inverted .hobby a:hover {
 
     /* ── Footer / links ── */
     .footer {
-      padding: 2rem 0 3.5rem;
+      padding: 1.5rem 0 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
@@ -218,7 +218,7 @@ body.inverted .hobby a:hover {
       .footer nav { align-items: flex-start; }
     }
     
-.paper { margin-bottom: 1.5rem; }
+.paper { margin-bottom: 0.9rem; }
 
 .paper-links {
   font-family: var(--sans);
@@ -273,6 +273,47 @@ body.inverted .paper-links summary:hover {
 body.inverted .research .abstract {
   color: #555;
 }
+
+/* ── Menu: [research] · [teaching] · [hobby projects] ── */
+.wrap {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap > .divider { margin-top: auto; } /* keeps contact info at the bottom */
+
+.menu {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+.menu a {
+  color: var(--mid);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.menu a:hover { color: #bbb; }
+
+body.inverted .menu a,
+body.inverted .paper-links a { color: var(--mid); }
+
+body.inverted .menu a:hover,
+body.inverted .paper-links a:hover { color: #555; }
+
+/* The chosen list is shown, the others are hidden */
+.panel {
+  display: none;
+  padding: 1rem 0 2rem;
+  scroll-margin-top: 100vh; /* stops the page jumping on click */
+}
+
+.panel:target { display: block; }
   </style>
 </head>
 <body onclick="document.body.classList.toggle('inverted')">
@@ -293,6 +334,15 @@ body.inverted .research .abstract {
         As a wannabe methodologist I dabble in bayesian inference, hierarchical modelling, computational methods, and causal inference. A current obsession of mine is eliciting and measuring beliefs as probability distributions.         
       </p>
     </section>
+
+    <nav class="menu">
+      <a href="#research">[research]</a>
+      &middot; <a href="#teaching">[teaching]</a>
+      &middot; <a href="#hobby">[hobby projects]</a>
+    </nav>
+
+    <!-- ── Research ── -->
+    <div class="panel" id="research">
 
     <section class="research">
       <p class="label">Work in progress</p>
@@ -350,9 +400,13 @@ body.inverted .research .abstract {
     <p class="abstract">The “Scientific understanding and provision of an enhanced and robust monitoring system for RRI” (SUPER MoRRI) project contributes to monitoring Responsible Research and Innovation (RRI). In this policy brief, SUPER MoRRI results and insights are presented in a concise form, drawing from various studies conducted in the project.</p>
   </div>
     </section>
-    
-          <section class="research">
-  <p class="label">Teaching</p>
+    </div>
+
+    <!-- ── Teaching ── -->
+    <div class="panel" id="teaching">
+
+    <section class="research">
+      <p class="label">Teaching</p>
             
             <div class="paper">
     <p>Instructor in Policy Evaluation @ Aarhus University (2027)</p>
@@ -369,10 +423,13 @@ body.inverted .research .abstract {
     <p class="abstract">The course provides first semester bachelor students with an introduction to fundamental topics in political science and an overview of the development, organization, and functioning of the Danish political system, as well as Denmark’s position in European and international politics.</p>
   </div>
 
-</section>
     </section>
-    
-<section class="research hobby">
+    </div>
+
+    <!-- ── Hobby projects ── -->
+    <div class="panel" id="hobby">
+
+    <section class="research hobby">
   <p class="label">Hobby Projects</p>
   <p>
     <a href="https://emilbhuttel.shinyapps.io/Croissant/" target="_blank" rel="noopener">[Paris Croissant Database]</a>
@@ -380,7 +437,8 @@ body.inverted .research .abstract {
   <p>
     <a href="photos.html">[Photography]</a>
   </p>
-</section>
+    </section>
+    </div>
 
     <hr class="divider">
 
@@ -409,6 +467,12 @@ body.inverted .research .abstract {
     document.body.addEventListener('click', function(e) {
       if (e.target.tagName === 'A') e.stopPropagation();
       if (e.target.tagName === 'SUMMARY') e.stopPropagation();
+
+      // Clicking the open list's link again closes it
+      if (e.target.matches('.menu a') && e.target.hash === location.hash) {
+        e.preventDefault();
+        location.hash = '';
+      }
     }, true);
   </script>
 
