@@ -211,12 +211,6 @@ body.inverted .hobby a:hover {
 
     a { color: var(--black); }
 
-    @media (max-width: 520px) {
-      .wrap { padding: 0 1.25rem; }
-      .nameblock { padding-top: 3rem; }
-      .footer { flex-direction: column-reverse; }
-      .footer nav { align-items: flex-start; }
-    }
     
 .paper { margin-bottom: 0.9rem; }
 
@@ -274,7 +268,7 @@ body.inverted .research .abstract {
   color: #555;
 }
 
-/* ── Menu: [research] · [teaching] · [hobby projects] ── */
+/* ── Menu: [research] · [teaching] · [photography] · [misc projects] ── */
 .wrap {
   min-height: 100vh;
   min-height: 100dvh;
@@ -314,6 +308,47 @@ body.inverted .paper-links a:hover { color: #555; }
 }
 
 .panel:target { display: block; }
+
+/* ── Phones (keep this last) ── */
+@media (max-width: 520px) {
+  .wrap { padding: 0 1.25rem; }
+  .nameblock { padding: 2.75rem 0 0.5rem; }
+  .bio { padding: 1rem 0 1.25rem; }
+
+  .bio p,
+  .research .abstract {
+    -webkit-hyphens: auto;
+    hyphens: auto; /* splits long words, so justified text has smaller gaps */
+  }
+
+  .bio p { font-size: 1.05rem; line-height: 1.5; margin-bottom: 0.9em; }
+  .bio strong { font-size: 0.85em; letter-spacing: 0.03em; }
+
+  .menu { font-size: clamp(0.45rem, 2.45vw, 0.68rem); letter-spacing: 0.02em; line-height: 2.2; white-space: nowrap; }
+  .panel { padding: 0.5rem 0 1.5rem; }
+  .research p { font-size: 0.95rem; line-height: 1.45; }
+  .research .label { font-size: 0.68rem; }
+  .paper { margin-bottom: 1.1rem; }
+  .paper-links { font-size: 0.65rem; letter-spacing: 0.08em; line-height: 2.2; margin-top: 0; }
+  .hobby a { font-size: 0.7rem; letter-spacing: 0.08em; line-height: 2.2; }
+
+  .footer { flex-wrap: nowrap; gap: 1rem; padding: 1.25rem 0; }
+  .footer .meta { font-size: 0.65rem; letter-spacing: 0.02em; }
+  .footer nav { gap: 0.3rem; }
+  .footer nav a { font-size: 0.65rem; letter-spacing: 0.06em; white-space: nowrap; }
+}
+
+/* Touch screens: stop the hover colour sticking after a tap */
+@media (hover: none) {
+  .menu a:hover,
+  .hobby a:hover,
+  .paper-links a:hover,
+  .paper-links summary:hover,
+  body.inverted .menu a:hover,
+  body.inverted .hobby a:hover,
+  body.inverted .paper-links a:hover,
+  body.inverted .paper-links summary:hover { color: var(--mid); }
+}
   </style>
 </head>
 <body onclick="document.body.classList.toggle('inverted')">
@@ -328,7 +363,7 @@ body.inverted .paper-links a:hover { color: #555; }
 
     <section class="bio">
       <p>
-        Hi, I'm a first year <strong>PhD Fellow</strong> at the Department of Political Science, <strong>Aarhus University</strong>. My work investigates how politians form beliefs about public policy under uncertainty and sits at the intersection of political psychology, political behaviour, and evidence-based policymaking.
+        Hi, I'm a first year <strong>PhD Fellow</strong> at the Department of Political Science, <strong>Aarhus University</strong>. My work investigates how politicians form beliefs about public policy under uncertainty and sits at the intersection of political psychology, political behaviour, and evidence-based policymaking.
       </p>
       <p>
         As a wannabe methodologist I dabble in bayesian inference, hierarchical modelling, computational methods, and causal inference. A current obsession of mine is eliciting and measuring beliefs as probability distributions.         
@@ -338,7 +373,8 @@ body.inverted .paper-links a:hover { color: #555; }
     <nav class="menu">
       <a href="#research">[research]</a>
       &middot; <a href="#teaching">[teaching]</a>
-      &middot; <a href="#hobby">[hobby projects]</a>
+      &middot; <a href="photos.html">[photography]</a>
+      &middot; <a href="#misc">[misc projects]</a>
     </nav>
 
     <!-- ── Research ── -->
@@ -426,16 +462,13 @@ body.inverted .paper-links a:hover { color: #555; }
     </section>
     </div>
 
-    <!-- ── Hobby projects ── -->
-    <div class="panel" id="hobby">
+    <!-- ── Misc projects ── -->
+    <div class="panel" id="misc">
 
     <section class="research hobby">
-  <p class="label">Hobby Projects</p>
+  <p class="label">Misc Projects</p>
   <p>
     <a href="https://emilbhuttel.shinyapps.io/Croissant/" target="_blank" rel="noopener">[Paris Croissant Database]</a>
-  </p>
-  <p>
-    <a href="photos.html">[Photography]</a>
   </p>
     </section>
     </div>
@@ -469,7 +502,7 @@ body.inverted .paper-links a:hover { color: #555; }
       if (e.target.tagName === 'SUMMARY') e.stopPropagation();
 
       // Clicking the open list's link again closes it
-      if (e.target.matches('.menu a') && e.target.hash === location.hash) {
+      if (e.target.matches('.menu a[href^="#"]') && e.target.hash === location.hash) {
         e.preventDefault();
         location.hash = '';
       }
